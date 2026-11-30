@@ -35,6 +35,9 @@ struct RootView: View {
         .fullScreenCover(item: $model.playerItem) { item in
             PlayerScreen(item: item)
         }
+        .sheet(item: $model.shareItem) { item in
+            ShareSheet(items: [item.url])
+        }
         .task {
             await model.bootstrap()
         }

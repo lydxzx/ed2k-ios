@@ -11,6 +11,10 @@ struct LibraryScreen: View {
             LazyVStack(spacing: 10) {
                 header
 
+                if let dir = model.extractedDir {
+                    extractBanner(dir)
+                }
+
                 if let warning = model.libraryWarning, !warning.isEmpty {
                     ErrorBanner(text: warning)
                 }
@@ -84,8 +88,42 @@ struct LibraryScreen: View {
         }
     }
 
+    private func extractBanner(_ dir: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "archivebox")
+                .font(.system(size: 16))
+                .foregroundStyle(Theme.play)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("电脑已开始解压")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.text)
+                Text(dir)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.muted)
+                    .lineLimit(2)
+            }
+            Spacer(minLength: 4)
+            Button("打开目录") {
+                Task { await model.openOnComputer(dir: dir) }
+            }
+            .buttonStyle(OutlineButtonStyle(compact: true))
+
+            Button {
+                model.extractedDir = nil
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+        }
+        .cardStyle()
+    }
+
     private func fileCard(_ file: LibraryFile) -> some View {
         let visual = FileVisual.of(file.name)
+        let isArchive = MediaType.archiveExtensions.contains(MediaType.ext(file.name))
         return HStack(alignment: .top, spacing: 10) {
             Image(systemName: visual.symbol)
                 .font(.system(size: 18, weight: .medium))
@@ -111,17 +149,48 @@ struct LibraryScreen: View {
                             model.playLibrary(file)
                         }
                         .buttonStyle(FilledButtonStyle(color: Theme.play, compact: true))
+                    } else if isArchive {
+                        Button("电脑解压") {
+                            Task { await model.extract(file) }
+                        }
+                        .buttonStyle(FilledButtonStyle(color: Theme.play, compact: true))
+                    } else {
+                        Button("打开") {
+                            Task { await model.openOnPhone(file) }
+                        }
+                        .buttonStyle(FilledButtonStyle(color: Theme.accent, compact: true))
                     }
+
+                    Menu {
+                        Button("在电脑打开") {
+                            Task { await model.openOnComputer(file) }
+                        }
+                        if file.video {
+                            Button("在电脑播放") {
+                                Task { await model.playOnComputer(file) }
+                            }
+                        }
+                        if isArchive {
+                            Button("在电脑解压") {
+                                Task { await model.extract(file) }
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(Theme.muted)
+                            .frame(width: 36, height: 36)
+                            .background(Theme.soft)
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer(minLength: 4)
+
                     Button("删除") {
                         pendingDelete = file
                     }
                     .buttonStyle(FilledButtonStyle(color: Theme.danger, compact: true))
-
-                    Spacer()
-
-                    Text("内置 MPV")
-                        .font(.system(size: 11))
-                        .foregroundStyle(Theme.muted)
                 }
             }
         }

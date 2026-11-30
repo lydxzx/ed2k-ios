@@ -1,50 +1,9 @@
 import SwiftUI
 
-enum SearchScope: String, CaseIterable, Identifiable {
-    case global
-    case kad
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .global: return "服务器全局"
-        case .kad: return "Kad 网络"
-        }
-    }
-}
-
-enum SearchSort: String, CaseIterable, Identifiable {
-    case sources
-    case sizeDescending
-    case sizeAscending
-    case name
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .sources: return "来源数最多"
-        case .sizeDescending: return "文件从大到小"
-        case .sizeAscending: return "文件从小到大"
-        case .name: return "按名称排序"
-        }
-    }
-}
-
 @MainActor
 struct SearchScreen: View {
     @Environment(AppModel.self) private var model
 
-    @State private var query = ""
-    @State private var scope: SearchScope = .global
-    @State private var results: [SearchResult] = []
-    @State private var keyword = ""
-    @State private var isSearching = false
-    @State private var errorMessage: String?
-    @State private var filter = ""
-    @State private var sort: SearchSort = .sources
-    @State private var page = 1
     @FocusState private var searchFocused: Bool
 
     private let pageSize = 30
@@ -65,8 +24,16 @@ struct SearchScreen: View {
         }
         .background(Theme.background)
         .scrollDismissesKeyboard(.immediately)
-        .onChange(of: filter) { _, _ in page = 1 }
-        .onChange(of: sort) { _, _ in page = 1 }
+        .onChange(of: model.searchFilter) { _, _ in model.searchPage = 1 }
+        .onChange(of: model.searchSort) { _, _ in model.searchPage = 1 }
+    }
+
+    private var queryBinding: Binding<String> {
+        Binding(get: { model.searchQuery }, set: { model.searchQuery = $0 })
+    }
+
+    private var filterBinding: Binding<String> {
+        Binding(get: { model.searchFilter }, set: { model.searchFilter = $0 })
     }
 
     private var searchBar: some View {
@@ -75,7 +42,7 @@ struct SearchScreen: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.muted)
-                TextField("输入关键词，如电影名、歌手…", text: $query)
+                TextField("输入关键词，如电影名、歌手…", text: queryBinding)
                     .font(.system(size: 15))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -93,7 +60,7 @@ struct SearchScreen: View {
             )
 
             Button(action: runSearch) {
-                if isSearching {
+                if model.isSearching {
                     ProgressView()
                         .tint(.white)
                 } else {
@@ -101,7 +68,7 @@ struct SearchScreen: View {
                 }
             }
             .buttonStyle(FilledButtonStyle(color: Theme.accent))
-            .disabled(isSearching || query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(model.isSearching || model.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
     }
 
@@ -112,18 +79,18 @@ struct SearchScreen: View {
                 .foregroundStyle(Theme.muted)
             ForEach(SearchScope.allCases) { option in
                 Button {
-                    scope = option
+                    model.searchScope = option
                 } label: {
                     Text(option.title)
-                        .font(.system(size: 13, weight: scope == option ? .semibold : .regular))
-                        .foregroundStyle(scope == option ? Theme.accent : Theme.muted)
+                        .font(.system(size: 13, weight: model.searchScope == option ? .semibold : .regular))
+                        .foregroundStyle(model.searchScope == option ? Theme.accent : Theme.muted)
                         .padding(.horizontal, 12)
                         .frame(height: 32)
-                        .background(scope == option ? Theme.accent.opacity(0.12) : Theme.card)
+                        .background(model.searchScope == option ? Theme.accent.opacity(0.12) : Theme.card)
                         .clipShape(Capsule())
                         .overlay(
                             Capsule().stroke(
-                                scope == option ? Theme.accent.opacity(0.45) : Theme.line,
+                                model.searchScope == option ? Theme.accent.opacity(0.45) : Theme.line,
                                 lineWidth: 1
                             )
                         )
@@ -140,7 +107,7 @@ struct SearchScreen: View {
                 Image(systemName: "line.3.horizontal.decrease.circle")
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.muted)
-                TextField("筛选当前结果", text: $filter)
+                TextField("筛选当前结果", text: filterBinding)
                     .font(.system(size: 13))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -157,9 +124,9 @@ struct SearchScreen: View {
             Menu {
                 ForEach(SearchSort.allCases) { option in
                     Button {
-                        sort = option
+                        model.searchSort = option
                     } label: {
-                        if sort == option {
+                        if model.searchSort == option {
                             Label(option.title, systemImage: "checkmark")
                         } else {
                             Text(option.title)
@@ -170,7 +137,7 @@ struct SearchScreen: View {
                 HStack(spacing: 4) {
                     Image(systemName: "arrow.up.arrow.down")
                         .font(.system(size: 12))
-                    Text(sort.title)
+                    Text(model.searchSort.title)
                         .font(.system(size: 13))
                         .lineLimit(1)
                 }
@@ -189,16 +156,16 @@ struct SearchScreen: View {
 
     @ViewBuilder
     private var statusLine: some View {
-        if isSearching {
+        if model.isSearching {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text("正在搜索「\(query.trimmingCharacters(in: .whitespacesAndNewlines))」…约 10–20 秒")
+                Text("正在搜索「\(model.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines))」…约 10–20 秒")
             }
             .font(.system(size: 13))
             .foregroundStyle(Theme.muted)
             .frame(maxWidth: .infinity, alignment: .leading)
-        } else if !keyword.isEmpty {
-            Text("「\(keyword)」· \(results.count) 条结果")
+        } else if !model.searchKeyword.isEmpty {
+            Text("「\(model.searchKeyword)」· \(model.searchResults.count) 条结果")
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -212,23 +179,23 @@ struct SearchScreen: View {
 
     @ViewBuilder
     private var resultsSection: some View {
-        if isSearching {
+        if model.isSearching {
             EmptyStateView(
                 icon: "magnifyingglass",
                 title: "正在搜索",
                 subtitle: "服务器需要 10–20 秒从 eD2k 网络收集结果"
             )
-        } else if let errorMessage {
+        } else if let errorMessage = model.searchError {
             EmptyStateView(
                 icon: "exclamationmark.triangle",
                 title: "搜索失败",
                 subtitle: errorMessage
             )
-        } else if results.isEmpty {
+        } else if model.searchResults.isEmpty {
             EmptyStateView(
                 icon: "magnifyingglass",
-                title: keyword.isEmpty ? "输入关键词开始搜索" : "没有搜索结果",
-                subtitle: keyword.isEmpty
+                title: model.searchKeyword.isEmpty ? "输入关键词开始搜索" : "没有搜索结果",
+                subtitle: model.searchKeyword.isEmpty
                     ? "支持中文、英文关键词；冷门老资源可能已经无源"
                     : "换个关键词，或切换到 Kad 网络再试"
             )
@@ -247,10 +214,10 @@ struct SearchScreen: View {
 
     @ViewBuilder
     private var pager: some View {
-        if !isSearching, errorMessage == nil, filteredResults.count > pageSize {
+        if !model.isSearching, model.searchError == nil, filteredResults.count > pageSize {
             HStack(spacing: 14) {
                 Button("上一页") {
-                    page = max(1, currentPage - 1)
+                    model.searchPage = max(1, currentPage - 1)
                 }
                 .buttonStyle(OutlineButtonStyle(compact: true))
                 .disabled(currentPage <= 1)
@@ -260,7 +227,7 @@ struct SearchScreen: View {
                     .foregroundStyle(Theme.muted)
 
                 Button("下一页") {
-                    page = min(pageCount, currentPage + 1)
+                    model.searchPage = min(pageCount, currentPage + 1)
                 }
                 .buttonStyle(OutlineButtonStyle(compact: true))
                 .disabled(currentPage >= pageCount)
@@ -300,12 +267,12 @@ struct SearchScreen: View {
     }
 
     private var filteredResults: [SearchResult] {
-        let needle = filter.trimmingCharacters(in: .whitespacesAndNewlines)
+        let needle = model.searchFilter.trimmingCharacters(in: .whitespacesAndNewlines)
         let base = needle.isEmpty
-            ? results
-            : results.filter { $0.name.localizedCaseInsensitiveContains(needle) }
+            ? model.searchResults
+            : model.searchResults.filter { $0.name.localizedCaseInsensitiveContains(needle) }
 
-        switch sort {
+        switch model.searchSort {
         case .sources:
             return base.sorted { lhs, rhs in
                 if lhs.sources == rhs.sources {
@@ -327,7 +294,7 @@ struct SearchScreen: View {
     }
 
     private var currentPage: Int {
-        min(max(page, 1), pageCount)
+        min(max(model.searchPage, 1), pageCount)
     }
 
     private var pagedResults: ArraySlice<SearchResult> {
@@ -340,25 +307,7 @@ struct SearchScreen: View {
     }
 
     private func runSearch() {
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !isSearching else { return }
-
         searchFocused = false
-        isSearching = true
-        errorMessage = nil
-        results = []
-        keyword = ""
-        page = 1
-
-        Task { @MainActor in
-            do {
-                let response = try await model.api.search(query: trimmed, type: scope.rawValue)
-                results = response.results
-                keyword = response.keyword
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-            isSearching = false
-        }
+        model.startSearch()
     }
 }

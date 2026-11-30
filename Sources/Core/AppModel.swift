@@ -18,10 +18,23 @@ final class AppModel {
     var libraryWarning: String?
     var libraryError: String?
 
+    var searchQuery = ""
+    var searchScope: SearchScope = .global
+    var searchResults: [SearchResult] = []
+    var searchKeyword = ""
+    var isSearching = false
+    var searchError: String?
+    var searchFilter = ""
+    var searchSort: SearchSort = .sources
+    var searchPage = 1
+
     var toast: String?
     var playerItem: PlayerItem?
+    var shareItem: ShareItem?
+    var extractedDir: String?
 
     private var toastTask: Task<Void, Never>?
+    @ObservationIgnored private var searchTask: Task<Void, Never>?
     private var isRefreshingDownloads = false
     private var isRefreshingLibrary = false
 
@@ -141,6 +154,33 @@ final class AppModel {
         }
     }
 
+    // MARK: - 搜索
+
+    func startSearch() {
+        let trimmed = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isSearching else { return }
+
+        searchTask?.cancel()
+        isSearching = true
+        searchError = nil
+        searchResults = []
+        searchKeyword = ""
+        searchPage = 1
+
+        searchTask = Task { @MainActor in
+            do {
+                let response = try await self.api.search(query: trimmed, type: self.searchScope.rawValue)
+                guard !Task.isCancelled else { return }
+                self.searchResults = response.results
+                self.searchKeyword = response.keyword
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.searchError = error.localizedDescription
+            }
+            self.isSearching = false
+        }
+    }
+
     // MARK: - 搜索 → 下载
 
     func addDownload(_ result: SearchResult) async {
@@ -223,6 +263,65 @@ final class AppModel {
             await refreshLibrary()
         } catch {
             showToast("删除失败：\(error.localizedDescription)")
+        }
+    }
+
+    /// 把文件下载到手机临时目录，再交给系统分享面板（WPS、文件、Quick Look 等）
+    func openOnPhone(_ file: LibraryFile) async {
+        showToast("正在下载到手机…")
+        do {
+            let (tmp, response) = try await URLSession.shared.download(from: api.libraryStreamURL(name: file.name))
+            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                throw APIError.http(http.statusCode)
+            }
+            let destination = FileManager.default.temporaryDirectory.appendingPathComponent(file.name)
+            try? FileManager.default.removeItem(at: destination)
+            try FileManager.default.moveItem(at: tmp, to: destination)
+            shareItem = ShareItem(url: destination)
+        } catch {
+            showToast("打开失败：\(error.localizedDescription)")
+        }
+    }
+
+    func openOnComputer(_ file: LibraryFile) async {
+        do {
+            let response = try await api.openOnComputer(name: file.name)
+            showToast(response.ok ? "已在电脑上打开" : short(response.error ?? "打开失败"))
+        } catch {
+            showToast("打开失败：\(error.localizedDescription)")
+        }
+    }
+
+    func openOnComputer(dir: String) async {
+        do {
+            let response = try await api.openOnComputer(dir: dir)
+            showToast(response.ok ? "已在电脑上打开目录" : short(response.error ?? "打开失败"))
+        } catch {
+            showToast("打开失败：\(error.localizedDescription)")
+        }
+    }
+
+    func playOnComputer(_ file: LibraryFile) async {
+        do {
+            let response = try await api.playOnComputer(name: file.name)
+            showToast(response.ok ? "已在电脑上开始播放" : short(response.error ?? "播放失败"))
+        } catch {
+            showToast("播放失败：\(error.localizedDescription)")
+        }
+    }
+
+    /// 压缩包交给电脑解压，不在手机上消耗性能
+    func extract(_ file: LibraryFile) async {
+        do {
+            let response = try await api.extractOnComputer(name: file.name)
+            if response.ok {
+                extractedDir = response.dir
+                showToast("电脑已开始解压")
+            } else {
+                showToast(short(response.error ?? "解压失败"))
+            }
+        } catch {
+            showToast("解压失败：\(error.localizedDescription)")
         }
     }
 

@@ -31,6 +31,43 @@ struct PlayerItem: Identifiable {
     let detail: String
 }
 
+struct ShareItem: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+enum SearchScope: String, CaseIterable, Identifiable {
+    case global
+    case kad
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .global: return "服务器全局"
+        case .kad: return "Kad 网络"
+        }
+    }
+}
+
+enum SearchSort: String, CaseIterable, Identifiable {
+    case sources
+    case sizeDescending
+    case sizeAscending
+    case name
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .sources: return "来源数最多"
+        case .sizeDescending: return "文件从大到小"
+        case .sizeAscending: return "文件从小到大"
+        case .name: return "按名称排序"
+        }
+    }
+}
+
 struct ServerStatus: Decodable {
     let ed2k: String
     let kad: String
@@ -148,6 +185,15 @@ struct PreviewInfo: Decodable {
     }
 }
 
+struct ExtractResponse: Decodable {
+    let ok: Bool
+    let dir: String?
+    let name: String?
+    let pending: Bool?
+    let tool: String?
+    let error: String?
+}
+
 enum MediaType {
     static let videoExtensions: Set<String> = [
         "mp4", "m4v", "mov", "webm", "mkv", "avi", "ts",
@@ -156,7 +202,7 @@ enum MediaType {
 
     static let audioExtensions: Set<String> = ["mp3", "flac", "wav", "m4a", "ape", "ogg", "aac"]
     static let imageExtensions: Set<String> = ["jpg", "jpeg", "png", "gif", "bmp", "webp"]
-    static let archiveExtensions: Set<String> = ["zip", "rar", "7z", "tar", "gz"]
+    static let archiveExtensions: Set<String> = ["zip", "rar", "7z", "tar", "gz", "tgz"]
     static let discExtensions: Set<String> = ["iso", "bin"]
 
     static func ext(_ name: String) -> String {

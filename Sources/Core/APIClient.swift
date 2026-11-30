@@ -100,6 +100,22 @@ struct APIClient {
         try await get(url("api/preview-info/\(hash.lowercased())"), timeout: 15)
     }
 
+    func playOnComputer(name: String) async throws -> SimpleResponse {
+        try await post(url("api/play"), body: ["name": name], timeout: 20)
+    }
+
+    func openOnComputer(name: String) async throws -> SimpleResponse {
+        try await post(url("api/open"), body: ["name": name], timeout: 20)
+    }
+
+    func openOnComputer(dir: String) async throws -> SimpleResponse {
+        try await post(url("api/open"), body: ["dir": dir], timeout: 20)
+    }
+
+    func extractOnComputer(name: String) async throws -> ExtractResponse {
+        try await post(url("api/extract"), body: ["name": name], timeout: 30)
+    }
+
     func streamURL(hash: String) -> URL {
         url("stream/\(hash.lowercased())")
     }
