@@ -47,6 +47,7 @@ struct PlayerScreen: View {
     let item: PlayerItem
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @StateObject private var holder = PlayerHolder()
     @State private var seekValue: Double = 0
     @State private var isScrubbing = false
@@ -115,13 +116,21 @@ struct PlayerScreen: View {
             if let hud = dragHUD {
                 hudView(hud)
             }
-
-            if controlsVisible {
-                controls
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
+        .overlay(alignment: .top) {
+            if controlsVisible {
+                topBar
+                    .transition(.opacity)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if controlsVisible {
+                bottomBar
+                    .transition(.opacity)
+            }
+        }
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
         .task(id: item.id) {
@@ -151,14 +160,8 @@ struct PlayerScreen: View {
         }
     }
 
-    private var controls: some View {
-        VStack(spacing: 0) {
-            topBar
-            Spacer(minLength: 0)
-            bottomBar
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .transition(.opacity)
+    private var isLandscape: Bool {
+        verticalSizeClass == .compact
     }
 
     private var topBar: some View {
@@ -197,14 +200,13 @@ struct PlayerScreen: View {
     private var bottomBar: some View {
         VStack(spacing: 10) {
             sliderRow
-            transportRow
-            menuRow
+            transportAndMenus
             errorLine
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 14)
+        .padding(.top, isLandscape ? 10 : 16)
+        .padding(.bottom, 12)
         .background(
             LinearGradient(
                 colors: [Color.clear, Color.black.opacity(0.85)],
@@ -284,7 +286,25 @@ struct PlayerScreen: View {
             }
             .buttonStyle(.plain)
         }
-        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var transportAndMenus: some View {
+        if isLandscape {
+            HStack(spacing: 18) {
+                transportRow
+                Spacer(minLength: 12)
+                menuRow
+            }
+            .frame(maxWidth: .infinity)
+        } else {
+            VStack(spacing: 10) {
+                transportRow
+                    .frame(maxWidth: .infinity)
+                menuRow
+                    .frame(maxWidth: .infinity)
+            }
+        }
     }
 
     private var menuRow: some View {
@@ -354,7 +374,6 @@ struct PlayerScreen: View {
                 controlIcon("captions.bubble")
             }
         }
-        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder
