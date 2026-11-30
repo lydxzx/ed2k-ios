@@ -1,0 +1,9 @@
+.DS_Store
+DerivedData/
+build/
+Payload/
+*.ipa
+*.xcuserstate
+xcuserdata/
+Ed2kPlayer.xcodeproj/
+.swiftpm/
