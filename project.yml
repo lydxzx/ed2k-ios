@@ -1,1 +1,61 @@
-bmFtZTogRWQya1BsYXllcgpvcHRpb25zOgogIGJ1bmRsZUlkUHJlZml4OiBjb20ubG9jYWwKICBkZXBsb3ltZW50VGFyZ2V0OgogICAgaU9TOiAiMTguMCIKICBjcmVhdGVJbnRlcm1lZGlhdGVHcm91cHM6IHRydWUKICBncm91cFNvcnRQb3NpdGlvbjogdG9wCgpzZXR0aW5nczoKICBiYXNlOgogICAgU1dJRlRfVkVSU0lPTjogIjUuMCIKICAgIFNXSUZUX1NUUklDVF9DT05DVVJSRU5DWTogbWluaW1hbAogICAgSVBIT05FT1NfREVQTE9ZTUVOVF9UQVJHRVQ6ICIxOC4wIgogICAgVEFSR0VURURfREVWSUNFX0ZBTUlMWTogIjEiCiAgICBNQVJLRVRJTkdfVkVSU0lPTjogIjEuMCIKICAgIENVUlJFTlRfUFJPSkVDVF9WRVJTSU9OOiAiMSIKICAgIENPREVfU0lHTl9TVFlMRTogQXV0b21hdGljCiAgICBERVZFTE9QTUVOVF9URUFNOiAiIgogICAgRU5BQkxFX1VTRVJfU0NSSVBUX1NBTkRCT1hJTkc6ICJOTyIKICAgIEdFTkVSQVRFX0lORk9QTElTVF9GSUxFOiAiTk8iCgpwYWNrYWdlczoKICBNUFZVSToKICAgIHVybDogaHR0cHM6Ly9naXRodWIuY29tL0xlUGlwcy9NUFZVSS5naXQKICAgIGV4YWN0VmVyc2lvbjogMC4xMS4wCgp0YXJnZXRzOgogIEVkMmtQbGF5ZXI6CiAgICB0eXBlOiBhcHBsaWNhdGlvbgogICAgcGxhdGZvcm06IGlPUwogICAgZGVwbG95bWVudFRhcmdldDogIjE4LjAiCiAgICBzb3VyY2VzOgogICAgICAtIHBhdGg6IFNvdXJjZXMKICAgICAgLSBwYXRoOiBSZXNvdXJjZXMvQXNzZXRzLnhjYXNzZXRzCiAgICAgICAgYnVpbGRQaGFzZTogcmVzb3VyY2VzCiAgICAgIC0gcGF0aDogUmVzb3VyY2VzL3NlcnZlci5jZXIKICAgICAgICBidWlsZFBoYXNlOiByZXNvdXJjZXMKICAgIHNldHRpbmdzOgogICAgICBiYXNlOgogICAgICAgIFBST0RVQ1RfQlVORExFX0lERU5USUZJRVI6IGNvbS5sb2NhbC5lZDJrcGxheWVyCiAgICAgICAgUFJPRFVDVF9OQU1FOiBFZDJrUGxheWVyCiAgICAgICAgSU5GT1BMSVNUX0ZJTEU6IFJlc291cmNlcy9JbmZvLnBsaXN0CiAgICAgICAgQVNTRVRDQVRBTE9HX0NPTVBJTEVSX0FQUElDT05fTkFNRTogQXBwSWNvbgogICAgICAgIEFTU0VUQ0FUQUxPR19DT01QSUxFUl9HTE9CQUxfQUNDRU5UX0NPTE9SX05BTUU6IEFjY2VudENvbG9yCiAgICBkZXBlbmRlbmNpZXM6CiAgICAgIC0gcGFja2FnZTogTVBWVUkKICAgICAgICBwcm9kdWN0OiBNUFZVSQoKc2NoZW1lczoKICBFZDJrUGxheWVyOgogICAgYnVpbGQ6CiAgICAgIHRhcmdldHM6CiAgICAgICAgRWQya1BsYXllcjogYWxsCiAgICBydW46CiAgICAgIGNvbmZpZzogRGVidWcKICAgIHByb2ZpbGU6CiAgICAgIGNvbmZpZzogUmVsZWFzZQogICAgYW5hbHl6ZToKICAgICAgY29uZmlnOiBEZWJ1ZwogICAgYXJjaGl2ZToKICAgICAgY29uZmlnOiBSZWxlYXNlCg==
+name: Ed2kPlayer
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    GENERATE_INFOPLIST_FILE: "NO"
+
+packages:
+  MPVUI:
+    url: https://github.com/LePips/MPVUI.git
+    exactVersion: 0.11.0
+
+targets:
+  Ed2kPlayer:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Resources/server.cer
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.ed2kplayer
+        PRODUCT_NAME: Ed2kPlayer
+        INFOPLIST_FILE: Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: MPVUI
+        product: MPVUI
+
+schemes:
+  Ed2kPlayer:
+    build:
+      targets:
+        Ed2kPlayer: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

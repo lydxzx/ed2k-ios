@@ -1,1 +1,14 @@
-ewogICJpbWFnZXMiIDogWwogICAgewogICAgICAiZmlsZW5hbWUiIDogIkFwcEljb24ucG5nIiwKICAgICAgImlkaW9tIiA6ICJ1bml2ZXJzYWwiLAogICAgICAicGxhdGZvcm0iIDogImlvcyIsCiAgICAgICJzaXplIiA6ICIxMDI0eDEwMjQiCiAgICB9CiAgXSwKICAiaW5mbyIgOiB7CiAgICAiYXV0aG9yIiA6ICJ4Y29kZSIsCiAgICAidmVyc2lvbiIgOiAxCiAgfQp9Cg==
+{
+  "images" : [
+    {
+      "filename" : "AppIcon.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

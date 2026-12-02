@@ -1,1 +1,46 @@
-aW1wb3J0IEZvdW5kYXRpb24KCi8vLyDlhoXnva7orr/pl67lh63or4HkuI7mnI3liqHnq6/ngrnjgIIKLy8vCi8vLyDorr7orqHnm67moIfvvJrpmpDol4/pk77ot6/jgILmiYDmnInlrZfnrKbkuLLku6UgWE9SIOWtl+iKguaVsOe7hOW9ouW8j+WtmOWCqO+8jOe8luivkeWQjueahOS6jOi/m+WItumHjAovLy8g5pCc5LiN5Yiw5Z+f5ZCN5ZKMIHRva2VuIOaYjuaWh++8m0FwcCDov5DooYzml7bmiY3op6PnoIHjgILlpJbkurrljbPkvb/mi7/liLAgSVBBIOaIluaKk+WMhe+8jOS5nwovLy8g5peg5rOV55u05o6l6K+75Ye65pyN5Yqh5Zmo5Zyw5Z2A5LiO5Yet6K+B44CCCi8vLwovLy8g56uv54K5562W55Wl77ya5bGA5Z+f572R5LyY5YWI77yI5b+r44CB5LiN6LWw5YWs572R77yJ77yM5aSx6LSl6Ieq5Yqo5YiH5Yiw6Iqx55Sf5aOz5Z+f5ZCN77yI5aSW5Ye65Y+v55So77yJ44CCCmVudW0gU2VjcmV0Q29uZmlnIHsKICAgIC8vIFhPUiDmjqnnoIHjgILmlLnov5nph4zkvJrlkIzml7blvbHlk43kuInkuKrmlbDnu4TnmoTop6PnoIHjgIIKICAgIHByaXZhdGUgc3RhdGljIGxldCBtYXNrOiBVSW50OCA9IDB4NUEKCiAgICAvLyAiaHR0cDovLzE5Mi4xNjguMS4yODo4Nzc3IgogICAgcHJpdmF0ZSBzdGF0aWMgbGV0IGxvY2FsQnl0ZXM6IFtVSW50OF0gPSBbCiAgICAgICAgNTAsIDQ2LCA0NiwgNDIsIDk2LCAxMTcsIDExNywgMTA3LCA5OSwgMTA0LCAxMTYsIDEwNywgMTA4LCA5OCwgMTE2LCAxMDcsIDExNiwgMTA0LCA5OCwgOTYsIDk4LCAxMDksIDEwOSwgMTA5CiAgICBdCgogICAgLy8gImh0dHBzOi8vMTMzMjZpYzN5djYxNS52aWNwLmZ1biLvvIg0NDMg4oaSIOacrOacuiA4NDQz77yM6Ieq562+6K+B5LmmICsgcGlubmluZ++8iQogICAgcHJpdmF0ZSBzdGF0aWMgbGV0IHdhbkJ5dGVzOiBbVUludDhdID0gWwogICAgICAgIDUwLCA0NiwgNDYsIDQyLCA0MSwgOTYsIDExNywgMTE3LCAxMDcsIDEwNSwgMTA1LCAxMDQsIDEwOCwgNTEsIDU3LCAxMDUsIDM1LCA0NCwgMTA4LCAxMDcsIDExMSwgMTE2LCA0NCwgNTEsIDU3LCA0MiwgMTE2LCA2MCwgNDcsIDUyCiAgICBdCgogICAgLy8g6K6/6ZeuIHRva2Vu77yINDMg5a2X6IqC77yJCiAgICBwcml2YXRlIHN0YXRpYyBsZXQgdG9rZW5CeXRlczogW1VJbnQ4XSA9IFsKICAgICAgICAzMSwgNTAsIDU3LCA0MywgMTE5LCA5OCwgMjUsIDExMCwgMjksIDIzLCAxMDcsIDI5LCAyMCwgMTA1LCAxMTEsIDQ5LCAyMCwgMTksIDI5LCAxMTAsIDYxLCA1LCA1NSwgNDYsIDI4LCA0NiwgMjAsIDUyLCA1OSwgMiwgNDQsIDUzLCAzMiwgMjQsIDQ4LCA5OCwgMTIsIDYxLCAxMTksIDI3LCA2MiwgMjAsIDQ1CiAgICBdCgogICAgcHJpdmF0ZSBzdGF0aWMgZnVuYyBkZWNvZGUoXyBieXRlczogW1VJbnQ4XSkgLT4gU3RyaW5nIHsKICAgICAgICBTdHJpbmcoZGVjb2Rpbmc6IGJ5dGVzLm1hcCB7ICQwIF4gbWFzayB9LCBhczogVVRGOC5zZWxmKQogICAgfQoKICAgIHN0YXRpYyBsZXQgYWNjZXNzVG9rZW4gPSBkZWNvZGUodG9rZW5CeXRlcykKICAgIHN0YXRpYyBsZXQgZW5kcG9pbnRzOiBbVVJMXSA9IFtkZWNvZGUobG9jYWxCeXRlcyksIGRlY29kZSh3YW5CeXRlcyldLmNvbXBhY3RNYXAgeyBVUkwoc3RyaW5nOiAkMCkgfQoKICAgIC8vLyDpmYTliqAgdG9rZW4g5YiwIFVSTO+8iOaSreaUvuWZqOaXoOazleW4piBoZWFkZXLvvIznlKjmn6Xor6Llj4LmlbAgX3TvvInjgIIKICAgIHN0YXRpYyBmdW5jIGF1dGhlZChfIHVybDogVVJMKSAtPiBVUkwgewogICAgICAgIGd1YXJkIHZhciBjb21wb25lbnRzID0gVVJMQ29tcG9uZW50cyh1cmw6IHVybCwgcmVzb2x2aW5nQWdhaW5zdEJhc2VVUkw6IGZhbHNlKSBlbHNlIHsgcmV0dXJuIHVybCB9CiAgICAgICAgdmFyIGl0ZW1zID0gY29tcG9uZW50cy5xdWVyeUl0ZW1zID8/IFtdCiAgICAgICAgaWYgIWl0ZW1zLmNvbnRhaW5zKHdoZXJlOiB7ICQwLm5hbWUgPT0gIl90IiB9KSB7CiAgICAgICAgICAgIGl0ZW1zLmFwcGVuZChVUkxRdWVyeUl0ZW0obmFtZTogIl90IiwgdmFsdWU6IGFjY2Vzc1Rva2VuKSkKICAgICAgICB9CiAgICAgICAgY29tcG9uZW50cy5xdWVyeUl0ZW1zID0gaXRlbXMKICAgICAgICByZXR1cm4gY29tcG9uZW50cy51cmwgPz8gdXJsCiAgICB9Cn0K
+import Foundation
+
+/// 内置访问凭证与服务端点。
+///
+/// 设计目标：隐藏链路。所有字符串以 XOR 字节数组形式存储，编译后的二进制里
+/// 搜不到域名和 token 明文；App 运行时才解码。外人即使拿到 IPA 或抓包，也
+/// 无法直接读出服务器地址与凭证。
+///
+/// 端点策略：局域网优先（快、不走公网），失败自动切到花生壳域名（外出可用）。
+enum SecretConfig {
+    // XOR 掩码。改这里会同时影响三个数组的解码。
+    private static let mask: UInt8 = 0x5A
+
+    // "http://192.168.1.28:8777"
+    private static let localBytes: [UInt8] = [
+        50, 46, 46, 42, 96, 117, 117, 107, 99, 104, 116, 107, 108, 98, 116, 107, 116, 104, 98, 96, 98, 109, 109, 109
+    ]
+
+    // "https://13326ic3yv615.vicp.fun"（443 → 本机 8443，自签证书 + pinning）
+    private static let wanBytes: [UInt8] = [
+        50, 46, 46, 42, 41, 96, 117, 117, 107, 105, 105, 104, 108, 51, 57, 105, 35, 44, 108, 107, 111, 116, 44, 51, 57, 42, 116, 60, 47, 52
+    ]
+
+    // 访问 token（43 字节）
+    private static let tokenBytes: [UInt8] = [
+        31, 50, 57, 43, 119, 98, 25, 110, 29, 23, 107, 29, 20, 105, 111, 49, 20, 19, 29, 110, 61, 5, 55, 46, 28, 46, 20, 52, 59, 2, 44, 53, 32, 24, 48, 98, 12, 61, 119, 27, 62, 20, 45
+    ]
+
+    private static func decode(_ bytes: [UInt8]) -> String {
+        String(decoding: bytes.map { $0 ^ mask }, as: UTF8.self)
+    }
+
+    static let accessToken = decode(tokenBytes)
+    static let endpoints: [URL] = [decode(localBytes), decode(wanBytes)].compactMap { URL(string: $0) }
+
+    /// 附加 token 到 URL（播放器无法带 header，用查询参数 _t）。
+    static func authed(_ url: URL) -> URL {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
+        var items = components.queryItems ?? []
+        if !items.contains(where: { $0.name == "_t" }) {
+            items.append(URLQueryItem(name: "_t", value: accessToken))
+        }
+        components.queryItems = items
+        return components.url ?? url
+    }
+}

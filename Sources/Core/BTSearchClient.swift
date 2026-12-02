@@ -1,1 +1,203 @@
-aW1wb3J0IEZvdW5kYXRpb24KCi8vLyDmiYvmnLrmnKzlnLAgQlQv56OB5Yqb5pCc57Si77ya55u06L+e5YWs5byA57Si5byV77yM5LiN5L6d6LWW5a626YeM55S16ISR44CCCi8vLyDnlLXohJHlhbPmnLrjgIHkurrlnKjlpJbpnaLml7blj6/nlKjvvJvnu5Pmnpzlj6rog73lpI3liLbno4Hlipsv5YiG5Lqr77yM5LiN6IO95Yqg5YWl5a626YeM5LiL6L296Zif5YiX44CCCmVudW0gQlRTZWFyY2hFcnJvcjogTG9jYWxpemVkRXJyb3IgewogICAgY2FzZSBlbXB0eVF1ZXJ5CiAgICBjYXNlIGFsbFNvdXJjZXNGYWlsZWQKCiAgICB2YXIgZXJyb3JEZXNjcmlwdGlvbjogU3RyaW5nPyB7CiAgICAgICAgc3dpdGNoIHNlbGYgewogICAgICAgIGNhc2UgLmVtcHR5UXVlcnk6CiAgICAgICAgICAgIHJldHVybiAi5YWz6ZSu6K+N5Li656m6IgogICAgICAgIGNhc2UgLmFsbFNvdXJjZXNGYWlsZWQ6CiAgICAgICAgICAgIHJldHVybiAi5YWs5byAIEJUIOermeeCueaaguaXtumDvei/nuS4jeS4iu+8jOivt+ajgOafpeaJi+acuue9kee7nOWQjumHjeivlSIKICAgICAgICB9CiAgICB9Cn0KCnN0cnVjdCBCVFNlYXJjaFJlc3VsdDogSWRlbnRpZmlhYmxlLCBIYXNoYWJsZSB7CiAgICBsZXQgaGFzaDogU3RyaW5nCiAgICBsZXQgbmFtZTogU3RyaW5nCiAgICBsZXQgc2l6ZTogSW50NjQKICAgIGxldCBzZWVkZXJzOiBJbnQKICAgIGxldCBsZWVjaGVyczogSW50CiAgICBsZXQgbWFnbmV0OiBTdHJpbmcKICAgIGxldCBzb3VyY2U6IFN0cmluZwoKICAgIHZhciBpZDogU3RyaW5nIHsgaGFzaC5pc0VtcHR5ID8gbWFnbmV0IDogaGFzaCB9Cn0KCmZpbmFsIGNsYXNzIEJUU2VhcmNoQ2xpZW50IHsKICAgIHN0YXRpYyBsZXQgc2hhcmVkID0gQlRTZWFyY2hDbGllbnQoKQoKICAgIHByaXZhdGUgc3RhdGljIGxldCB0cmFja2VycyA9IFsKICAgICAgICAidWRwOi8vdHJhY2tlci5vcGVudHJhY2tyLm9yZzoxMzM3L2Fubm91bmNlIiwKICAgICAgICAidWRwOi8vb3Blbi5zdGVhbHRoLnNpOjgwL2Fubm91bmNlIiwKICAgICAgICAidWRwOi8vdHJhY2tlci50b3JyZW50LmV1Lm9yZzo0NTEvYW5ub3VuY2UiLAogICAgICAgICJ1ZHA6Ly9leG9kdXMuZGVzeW5jLmNvbTo2OTY5L2Fubm91bmNlIgogICAgXQoKICAgIHByaXZhdGUgbGV0IHNlc3Npb246IFVSTFNlc3Npb24gPSB7CiAgICAgICAgbGV0IGNvbmZpZyA9IFVSTFNlc3Npb25Db25maWd1cmF0aW9uLmVwaGVtZXJhbAogICAgICAgIGNvbmZpZy50aW1lb3V0SW50ZXJ2YWxGb3JSZXF1ZXN0ID0gMTIKICAgICAgICBjb25maWcudGltZW91dEludGVydmFsRm9yUmVzb3VyY2UgPSAyMAogICAgICAgIGNvbmZpZy53YWl0c0ZvckNvbm5lY3Rpdml0eSA9IGZhbHNlCiAgICAgICAgcmV0dXJuIFVSTFNlc3Npb24oY29uZmlndXJhdGlvbjogY29uZmlnKQogICAgfSgpCgogICAgLy8vIOS4reaWh+WPo+ivrSDihpIg5YWs5byA57Si5byV6IO95pCc5Yiw55qE6Iux5paH6K+N44CC5LiO5pyN5Yqh56uvIEJUX1FVRVJZX0FMSUFTRVMg5L+d5oyB5LiA6Ie044CCCiAgICBwcml2YXRlIHN0YXRpYyBsZXQgYWxpYXNlczogWyhTdHJpbmcsIFN0cmluZyldID0gWwogICAgICAgICgi5LmM54+t5Zu+IiwgInVidW50dSIpLCAoIua1t+i0vOeOiyIsICJvbmUgcGllY2UiKSwgKCLoiKrmtbfnjosiLCAib25lIHBpZWNlIiksCiAgICAgICAgKCLpu5HlrqLluJ3lm70iLCAibWF0cml4IiksICgi5b6u6L2vIiwgIndpbmRvd3MiKSwgKCLlronljZMiLCAiYW5kcm9pZCIpLAogICAgICAgICgi6Iu55p6c57O757ufIiwgIm1hY29zIiksICgi6JyY6Jub5L6gIiwgInNwaWRlciBtYW4iKSwgKCLpkqLpk4HkvqAiLCAiaXJvbiBtYW4iKSwKICAgICAgICAoIuadg+a4uCIsICJnYW1lIG9mIHRocm9uZXMiKSwgKCLmnYPlipvnmoTmuLjmiI8iLCAiZ2FtZSBvZiB0aHJvbmVzIikKICAgIF0KCiAgICBzdGF0aWMgZnVuYyBub3JtYWxpemUoXyBxdWVyeTogU3RyaW5nKSAtPiBTdHJpbmcgewogICAgICAgIHZhciBzID0gcXVlcnkudHJpbW1pbmdDaGFyYWN0ZXJzKGluOiAud2hpdGVzcGFjZXNBbmROZXdsaW5lcykKICAgICAgICBndWFyZCAhcy5pc0VtcHR5IGVsc2UgeyByZXR1cm4gcyB9CiAgICAgICAgZm9yICh6aCwgZW4pIGluIGFsaWFzZXMgewogICAgICAgICAgICBpZiBzLmNvbnRhaW5zKHpoKSB7IHMgPSBzLnJlcGxhY2luZ09jY3VycmVuY2VzKG9mOiB6aCwgd2l0aDogZW4pIH0KICAgICAgICB9CiAgICAgICAgcyA9IHMuY29tcG9uZW50cyhzZXBhcmF0ZWRCeTogQ2hhcmFjdGVyU2V0KGNoYXJhY3RlcnNJbjogIuWViuWRgOWRouWQp+WYm+WTpiIpKQogICAgICAgICAgICAuam9pbmVkKCkKICAgICAgICBzID0gcy50cmltbWluZ0NoYXJhY3RlcnMoaW46IENoYXJhY3RlclNldChjaGFyYWN0ZXJzSW46ICIgLC1fIikpCiAgICAgICAgcmV0dXJuIHMuaXNFbXB0eSA/IHF1ZXJ5LnRyaW1taW5nQ2hhcmFjdGVycyhpbjogLndoaXRlc3BhY2VzQW5kTmV3bGluZXMpIDogcwogICAgfQoKICAgIC8vLyDlubblj5Hor7fmsYIgYXBpYmF5ICsgWVRT77yM5ZCI5bm25ZCO5oyJ5YGa56eN5pWw5o6S5bqP44CBaW5mb2hhc2gg5Y676YeN44CCCiAgICBmdW5jIHNlYXJjaChxdWVyeTogU3RyaW5nKSBhc3luYyB0aHJvd3MgLT4gKHJlc3VsdHM6IFtCVFNlYXJjaFJlc3VsdF0sIGtleXdvcmQ6IFN0cmluZykgewogICAgICAgIGxldCBxID0gU2VsZi5ub3JtYWxpemUocXVlcnkpCiAgICAgICAgZ3VhcmQgIXEuaXNFbXB0eSBlbHNlIHsgdGhyb3cgQlRTZWFyY2hFcnJvci5lbXB0eVF1ZXJ5IH0KCiAgICAgICAgYXN5bmMgbGV0IGFwaWJheSA9IHNlYXJjaEFwaWJheShxKQogICAgICAgIGFzeW5jIGxldCB5dHMgPSBzZWFyY2hZVFMocSkKICAgICAgICBsZXQgYSA9IGF3YWl0IGFwaWJheQogICAgICAgIGxldCBiID0gYXdhaXQgeXRzCgogICAgICAgIHZhciBkZWR1cDogW1N0cmluZzogQlRTZWFyY2hSZXN1bHRdID0gWzpdCiAgICAgICAgZm9yIGl0ZW0gaW4gYSArIGIgewogICAgICAgICAgICBsZXQga2V5ID0gaXRlbS5oYXNoLmlzRW1wdHkgPyBpdGVtLm1hZ25ldCA6IGl0ZW0uaGFzaAogICAgICAgICAgICBpZiBsZXQgb2xkID0gZGVkdXBba2V5XSwgb2xkLnNlZWRlcnMgPj0gaXRlbS5zZWVkZXJzIHsgY29udGludWUgfQogICAgICAgICAgICBkZWR1cFtrZXldID0gaXRlbQogICAgICAgIH0KICAgICAgICBsZXQgcm93cyA9IGRlZHVwLnZhbHVlcy5zb3J0ZWQgewogICAgICAgICAgICBpZiAkMC5zZWVkZXJzICE9ICQxLnNlZWRlcnMgeyByZXR1cm4gJDAuc2VlZGVycyA+ICQxLnNlZWRlcnMgfQogICAgICAgICAgICByZXR1cm4gJDAuc2l6ZSA+ICQxLnNpemUKICAgICAgICB9CiAgICAgICAgaWYgcm93cy5pc0VtcHR5IHsgdGhyb3cgQlRTZWFyY2hFcnJvci5hbGxTb3VyY2VzRmFpbGVkIH0KICAgICAgICByZXR1cm4gKEFycmF5KHJvd3MucHJlZml4KDEyMCkpLCBxKQogICAgfQoKICAgIC8vIE1BUks6IC0g5pWw5o2u5rqQCgogICAgcHJpdmF0ZSBmdW5jIHNlYXJjaEFwaWJheShfIHE6IFN0cmluZykgYXN5bmMgLT4gW0JUU2VhcmNoUmVzdWx0XSB7CiAgICAgICAgdmFyIGMgPSBVUkxDb21wb25lbnRzKHN0cmluZzogImh0dHBzOi8vYXBpYmF5Lm9yZy9xLnBocCIpIQogICAgICAgIGMucXVlcnlJdGVtcyA9IFsKICAgICAgICAgICAgVVJMUXVlcnlJdGVtKG5hbWU6ICJxIiwgdmFsdWU6IHEpLAogICAgICAgICAgICBVUkxRdWVyeUl0ZW0obmFtZTogImNhdCIsIHZhbHVlOiAiMjAwIikKICAgICAgICBdCiAgICAgICAgZ3VhcmQgbGV0IHVybCA9IGMudXJsLAogICAgICAgICAgICAgIGxldCAoZGF0YSwgcmVzcG9uc2UpID0gdHJ5PyBhd2FpdCBzZXNzaW9uLmRhdGEoZnJvbTogdXJsKSwKICAgICAgICAgICAgICBsZXQgaHR0cCA9IHJlc3BvbnNlIGFzPyBIVFRQVVJMUmVzcG9uc2UsCiAgICAgICAgICAgICAgKDIwMC4uPDMwMCkuY29udGFpbnMoaHR0cC5zdGF0dXNDb2RlKSwKICAgICAgICAgICAgICBsZXQgaXRlbXMgPSB0cnk/IEpTT05EZWNvZGVyKCkuZGVjb2RlKFtBcGliYXlJdGVtXS5zZWxmLCBmcm9tOiBkYXRhKSBlbHNlIHsKICAgICAgICAgICAgcmV0dXJuIFtdCiAgICAgICAgfQogICAgICAgIGxldCBwbGFjZWhvbGRlciA9IFN0cmluZyhyZXBlYXRpbmc6ICIwIiwgY291bnQ6IDQwKQogICAgICAgIHJldHVybiBpdGVtcy5jb21wYWN0TWFwIHsgaXRlbSBpbgogICAgICAgICAgICBndWFyZCBpdGVtLmluZm9faGFzaC5jb3VudCA9PSA0MCwKICAgICAgICAgICAgICAgICAgaXRlbS5pbmZvX2hhc2ggIT0gcGxhY2Vob2xkZXIsCiAgICAgICAgICAgICAgICAgICFpdGVtLm5hbWUuaXNFbXB0eSwKICAgICAgICAgICAgICAgICAgaXRlbS5uYW1lICE9ICJObyByZXN1bHRzIHJldHVybmVkIiBlbHNlIHsgcmV0dXJuIG5pbCB9CiAgICAgICAgICAgIHJldHVybiBCVFNlYXJjaFJlc3VsdCgKICAgICAgICAgICAgICAgIGhhc2g6IGl0ZW0uaW5mb19oYXNoLmxvd2VyY2FzZWQoKSwKICAgICAgICAgICAgICAgIG5hbWU6IGl0ZW0ubmFtZSwKICAgICAgICAgICAgICAgIHNpemU6IEludDY0KGl0ZW0uc2l6ZSA/PyAiIikgPz8gMCwKICAgICAgICAgICAgICAgIHNlZWRlcnM6IEludChpdGVtLnNlZWRlcnMgPz8gIiIpID8/IDAsCiAgICAgICAgICAgICAgICBsZWVjaGVyczogSW50KGl0ZW0ubGVlY2hlcnMgPz8gIiIpID8/IDAsCiAgICAgICAgICAgICAgICBtYWduZXQ6IFNlbGYubWFnbmV0KGl0ZW0uaW5mb19oYXNoLCBpdGVtLm5hbWUpLAogICAgICAgICAgICAgICAgc291cmNlOiAiVFBCIgogICAgICAgICAgICApCiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgZnVuYyBzZWFyY2hZVFMoXyBxOiBTdHJpbmcpIGFzeW5jIC0+IFtCVFNlYXJjaFJlc3VsdF0gewogICAgICAgIHZhciBjID0gVVJMQ29tcG9uZW50cyhzdHJpbmc6ICJodHRwczovL3l0cy5wdy9hcGkvdjIvbGlzdF9tb3ZpZXMuanNvbiIpIQogICAgICAgIGMucXVlcnlJdGVtcyA9IFsKICAgICAgICAgICAgVVJMUXVlcnlJdGVtKG5hbWU6ICJxdWVyeV90ZXJtIiwgdmFsdWU6IHEpLAogICAgICAgICAgICBVUkxRdWVyeUl0ZW0obmFtZTogImxpbWl0IiwgdmFsdWU6ICIyMCIpCiAgICAgICAgXQogICAgICAgIGd1YXJkIGxldCB1cmwgPSBjLnVybCwKICAgICAgICAgICAgICBsZXQgKGRhdGEsIHJlc3BvbnNlKSA9IHRyeT8gYXdhaXQgc2Vzc2lvbi5kYXRhKGZyb206IHVybCksCiAgICAgICAgICAgICAgbGV0IGh0dHAgPSByZXNwb25zZSBhcz8gSFRUUFVSTFJlc3BvbnNlLAogICAgICAgICAgICAgICgyMDAuLjwzMDApLmNvbnRhaW5zKGh0dHAuc3RhdHVzQ29kZSksCiAgICAgICAgICAgICAgbGV0IHBheWxvYWQgPSB0cnk/IEpTT05EZWNvZGVyKCkuZGVjb2RlKFlUU1BheWxvYWQuc2VsZiwgZnJvbTogZGF0YSkgZWxzZSB7CiAgICAgICAgICAgIHJldHVybiBbXQogICAgICAgIH0KICAgICAgICB2YXIgcm93czogW0JUU2VhcmNoUmVzdWx0XSA9IFtdCiAgICAgICAgZm9yIG1vdmllIGluIHBheWxvYWQuZGF0YT8ubW92aWVzID8/IFtdIHsKICAgICAgICAgICAgZm9yIHQgaW4gbW92aWUudG9ycmVudHMgPz8gW10gewogICAgICAgICAgICAgICAgbGV0IGggPSB0Lmhhc2g/Lmxvd2VyY2FzZWQoKSA/PyAiIgogICAgICAgICAgICAgICAgZ3VhcmQgaC5jb3VudCA9PSA0MCBlbHNlIHsgY29udGludWUgfQogICAgICAgICAgICAgICAgbGV0IHF1YWxpdHkgPSB0LnF1YWxpdHkgPz8gIiIKICAgICAgICAgICAgICAgIGxldCBuYW1lID0gW21vdmllLnRpdGxlLCBxdWFsaXR5XS5jb21wYWN0TWFwIHsgJDAgfS5qb2luZWQoc2VwYXJhdG9yOiAiICIpCiAgICAgICAgICAgICAgICByb3dzLmFwcGVuZChCVFNlYXJjaFJlc3VsdCgKICAgICAgICAgICAgICAgICAgICBoYXNoOiBoLAogICAgICAgICAgICAgICAgICAgIG5hbWU6IG5hbWUsCiAgICAgICAgICAgICAgICBzaXplOiB0LnNpemVCeXRlcyA/PyAwLAogICAgICAgICAgICAgICAgc2VlZGVyczogdC5zZWVkcyA/PyAwLAogICAgICAgICAgICAgICAgbGVlY2hlcnM6IHQucGVlcnMgPz8gMCwKICAgICAgICAgICAgICAgICAgICBtYWduZXQ6IFNlbGYubWFnbmV0KGgsIG5hbWUpLAogICAgICAgICAgICAgICAgICAgIHNvdXJjZTogIllUUyIKICAgICAgICAgICAgICAgICkpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJvd3MKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBmdW5jIG1hZ25ldChfIGhhc2g6IFN0cmluZywgXyBuYW1lOiBTdHJpbmcpIC0+IFN0cmluZyB7CiAgICAgICAgbGV0IGRuID0gbmFtZS5hZGRpbmdQZXJjZW50RW5jb2Rpbmcod2l0aEFsbG93ZWRDaGFyYWN0ZXJzOiAudXJsUXVlcnlBbGxvd2VkKSA/PyBuYW1lCiAgICAgICAgdmFyIG0gPSAibWFnbmV0Oj94dD11cm46YnRpaDpcKGhhc2gpJmRuPVwoZG4pIgogICAgICAgIGZvciB0IGluIHRyYWNrZXJzIHsKICAgICAgICAgICAgbGV0IHRyID0gdC5hZGRpbmdQZXJjZW50RW5jb2Rpbmcod2l0aEFsbG93ZWRDaGFyYWN0ZXJzOiAudXJsUXVlcnlBbGxvd2VkKSA/PyB0CiAgICAgICAgICAgIG0gKz0gIiZ0cj1cKHRyKSIKICAgICAgICB9CiAgICAgICAgcmV0dXJuIG0KICAgIH0KfQoKcHJpdmF0ZSBzdHJ1Y3QgQXBpYmF5SXRlbTogRGVjb2RhYmxlIHsKICAgIGxldCBuYW1lOiBTdHJpbmcKICAgIGxldCBpbmZvX2hhc2g6IFN0cmluZwogICAgbGV0IHNlZWRlcnM6IFN0cmluZz8KICAgIGxldCBsZWVjaGVyczogU3RyaW5nPwogICAgbGV0IHNpemU6IFN0cmluZz8KfQoKcHJpdmF0ZSBzdHJ1Y3QgWVRTUGF5bG9hZDogRGVjb2RhYmxlIHsKICAgIGxldCBkYXRhOiBZVFNEYXRhPwp9Cgpwcml2YXRlIHN0cnVjdCBZVFNEYXRhOiBEZWNvZGFibGUgewogICAgbGV0IG1vdmllczogW1lUU01vdmllXT8KfQoKcHJpdmF0ZSBzdHJ1Y3QgWVRTTW92aWU6IERlY29kYWJsZSB7CiAgICBsZXQgdGl0bGU6IFN0cmluZz8KICAgIGxldCB0b3JyZW50czogW1lUU1RvcnJlbnRdPwp9Cgpwcml2YXRlIHN0cnVjdCBZVFNUb3JyZW50OiBEZWNvZGFibGUgewogICAgbGV0IGhhc2g6IFN0cmluZz8KICAgIGxldCBxdWFsaXR5OiBTdHJpbmc/CiAgICBsZXQgc2l6ZUJ5dGVzOiBJbnQ2ND8KICAgIGxldCBzZWVkczogSW50PwogICAgbGV0IHBlZXJzOiBJbnQ/CgogICAgZW51bSBDb2RpbmdLZXlzOiBTdHJpbmcsIENvZGluZ0tleSB7CiAgICAgICAgY2FzZSBoYXNoLCBxdWFsaXR5LCBzZWVkcywgcGVlcnMKICAgICAgICBjYXNlIHNpemVCeXRlcyA9ICJzaXplX2J5dGVzIgogICAgfQp9Cg==
+import Foundation
+
+/// 手机本地 BT/磁力搜索：直连公开索引，不依赖家里电脑。
+/// 电脑关机、人在外面时可用；结果只能复制磁力/分享，不能加入家里下载队列。
+enum BTSearchError: LocalizedError {
+    case emptyQuery
+    case allSourcesFailed
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyQuery:
+            return "关键词为空"
+        case .allSourcesFailed:
+            return "公开 BT 站点暂时都连不上，请检查手机网络后重试"
+        }
+    }
+}
+
+struct BTSearchResult: Identifiable, Hashable {
+    let hash: String
+    let name: String
+    let size: Int64
+    let seeders: Int
+    let leechers: Int
+    let magnet: String
+    let source: String
+
+    var id: String { hash.isEmpty ? magnet : hash }
+}
+
+final class BTSearchClient {
+    static let shared = BTSearchClient()
+
+    private static let trackers = [
+        "udp://tracker.opentrackr.org:1337/announce",
+        "udp://open.stealth.si:80/announce",
+        "udp://tracker.torrent.eu.org:451/announce",
+        "udp://exodus.desync.com:6969/announce"
+    ]
+
+    private let session: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 12
+        config.timeoutIntervalForResource = 20
+        config.waitsForConnectivity = false
+        return URLSession(configuration: config)
+    }()
+
+    /// 中文口语 → 公开索引能搜到的英文词。与服务端 BT_QUERY_ALIASES 保持一致。
+    private static let aliases: [(String, String)] = [
+        ("乌班图", "ubuntu"), ("海贼王", "one piece"), ("航海王", "one piece"),
+        ("黑客帝国", "matrix"), ("微软", "windows"), ("安卓", "android"),
+        ("苹果系统", "macos"), ("蜘蛛侠", "spider man"), ("钢铁侠", "iron man"),
+        ("权游", "game of thrones"), ("权力的游戏", "game of thrones")
+    ]
+
+    static func normalize(_ query: String) -> String {
+        var s = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !s.isEmpty else { return s }
+        for (zh, en) in aliases {
+            if s.contains(zh) { s = s.replacingOccurrences(of: zh, with: en) }
+        }
+        s = s.components(separatedBy: CharacterSet(charactersIn: "啊呀呢吧嘛哦"))
+            .joined()
+        s = s.trimmingCharacters(in: CharacterSet(charactersIn: " ,-_"))
+        return s.isEmpty ? query.trimmingCharacters(in: .whitespacesAndNewlines) : s
+    }
+
+    /// 并发请求 apibay + YTS，合并后按做种数排序、infohash 去重。
+    func search(query: String) async throws -> (results: [BTSearchResult], keyword: String) {
+        let q = Self.normalize(query)
+        guard !q.isEmpty else { throw BTSearchError.emptyQuery }
+
+        async let apibay = searchApibay(q)
+        async let yts = searchYTS(q)
+        let a = await apibay
+        let b = await yts
+
+        var dedup: [String: BTSearchResult] = [:]
+        for item in a + b {
+            let key = item.hash.isEmpty ? item.magnet : item.hash
+            if let old = dedup[key], old.seeders >= item.seeders { continue }
+            dedup[key] = item
+        }
+        let rows = dedup.values.sorted {
+            if $0.seeders != $1.seeders { return $0.seeders > $1.seeders }
+            return $0.size > $1.size
+        }
+        if rows.isEmpty { throw BTSearchError.allSourcesFailed }
+        return (Array(rows.prefix(120)), q)
+    }
+
+    // MARK: - 数据源
+
+    private func searchApibay(_ q: String) async -> [BTSearchResult] {
+        var c = URLComponents(string: "https://apibay.org/q.php")!
+        c.queryItems = [
+            URLQueryItem(name: "q", value: q),
+            URLQueryItem(name: "cat", value: "200")
+        ]
+        guard let url = c.url,
+              let (data, response) = try? await session.data(from: url),
+              let http = response as? HTTPURLResponse,
+              (200..<300).contains(http.statusCode),
+              let items = try? JSONDecoder().decode([ApibayItem].self, from: data) else {
+            return []
+        }
+        let placeholder = String(repeating: "0", count: 40)
+        return items.compactMap { item in
+            guard item.info_hash.count == 40,
+                  item.info_hash != placeholder,
+                  !item.name.isEmpty,
+                  item.name != "No results returned" else { return nil }
+            return BTSearchResult(
+                hash: item.info_hash.lowercased(),
+                name: item.name,
+                size: Int64(item.size ?? "") ?? 0,
+                seeders: Int(item.seeders ?? "") ?? 0,
+                leechers: Int(item.leechers ?? "") ?? 0,
+                magnet: Self.magnet(item.info_hash, item.name),
+                source: "TPB"
+            )
+        }
+    }
+
+    private func searchYTS(_ q: String) async -> [BTSearchResult] {
+        var c = URLComponents(string: "https://yts.pw/api/v2/list_movies.json")!
+        c.queryItems = [
+            URLQueryItem(name: "query_term", value: q),
+            URLQueryItem(name: "limit", value: "20")
+        ]
+        guard let url = c.url,
+              let (data, response) = try? await session.data(from: url),
+              let http = response as? HTTPURLResponse,
+              (200..<300).contains(http.statusCode),
+              let payload = try? JSONDecoder().decode(YTSPayload.self, from: data) else {
+            return []
+        }
+        var rows: [BTSearchResult] = []
+        for movie in payload.data?.movies ?? [] {
+            for t in movie.torrents ?? [] {
+                let h = t.hash?.lowercased() ?? ""
+                guard h.count == 40 else { continue }
+                let quality = t.quality ?? ""
+                let name = [movie.title, quality].compactMap { $0 }.joined(separator: " ")
+                rows.append(BTSearchResult(
+                    hash: h,
+                    name: name,
+                size: t.sizeBytes ?? 0,
+                seeders: t.seeds ?? 0,
+                leechers: t.peers ?? 0,
+                    magnet: Self.magnet(h, name),
+                    source: "YTS"
+                ))
+            }
+        }
+        return rows
+    }
+
+    private static func magnet(_ hash: String, _ name: String) -> String {
+        let dn = name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? name
+        var m = "magnet:?xt=urn:btih:\(hash)&dn=\(dn)"
+        for t in trackers {
+            let tr = t.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? t
+            m += "&tr=\(tr)"
+        }
+        return m
+    }
+}
+
+private struct ApibayItem: Decodable {
+    let name: String
+    let info_hash: String
+    let seeders: String?
+    let leechers: String?
+    let size: String?
+}
+
+private struct YTSPayload: Decodable {
+    let data: YTSData?
+}
+
+private struct YTSData: Decodable {
+    let movies: [YTSMovie]?
+}
+
+private struct YTSMovie: Decodable {
+    let title: String?
+    let torrents: [YTSTorrent]?
+}
+
+private struct YTSTorrent: Decodable {
+    let hash: String?
+    let quality: String?
+    let sizeBytes: Int64?
+    let seeds: Int?
+    let peers: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case hash, quality, seeds, peers
+        case sizeBytes = "size_bytes"
+    }
+}

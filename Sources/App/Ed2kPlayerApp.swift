@@ -1,1 +1,14 @@
-aW1wb3J0IFN3aWZ0VUkKCkBtYWluCkBNYWluQWN0b3IKc3RydWN0IEVkMmtQbGF5ZXJBcHA6IEFwcCB7CiAgICBAU3RhdGUgcHJpdmF0ZSB2YXIgbW9kZWwgPSBBcHBNb2RlbCgpCgogICAgdmFyIGJvZHk6IHNvbWUgU2NlbmUgewogICAgICAgIFdpbmRvd0dyb3VwIHsKICAgICAgICAgICAgUm9vdFZpZXcoKQogICAgICAgICAgICAgICAgLmVudmlyb25tZW50KG1vZGVsKQogICAgICAgIH0KICAgIH0KfQo=
+import SwiftUI
+
+@main
+@MainActor
+struct Ed2kPlayerApp: App {
+    @State private var model = AppModel()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(model)
+        }
+    }
+}

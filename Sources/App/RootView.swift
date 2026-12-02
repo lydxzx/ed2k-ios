@@ -1,1 +1,185 @@
-aW1wb3J0IFN3aWZ0VUkKCkBNYWluQWN0b3IKc3RydWN0IFJvb3RWaWV3OiBWaWV3IHsKICAgIEBFbnZpcm9ubWVudChBcHBNb2RlbC5zZWxmKSBwcml2YXRlIHZhciBtb2RlbAogICAgQEVudmlyb25tZW50KFwuc2NlbmVQaGFzZSkgcHJpdmF0ZSB2YXIgc2NlbmVQaGFzZQoKICAgIHZhciBib2R5OiBzb21lIFZpZXcgewogICAgICAgIEBCaW5kYWJsZSB2YXIgbW9kZWwgPSBtb2RlbAoKICAgICAgICBWU3RhY2soc3BhY2luZzogMCkgewogICAgICAgICAgICBTdGF0dXNIZWFkZXIoKQogICAgICAgICAgICBUYWJIZWFkZXIoKQoKICAgICAgICAgICAgR3JvdXAgewogICAgICAgICAgICAgICAgc3dpdGNoIG1vZGVsLnNlbGVjdGVkVGFiIHsKICAgICAgICAgICAgICAgIGNhc2UgLnNlYXJjaDoKICAgICAgICAgICAgICAgICAgICBTZWFyY2hTY3JlZW4oKQogICAgICAgICAgICAgICAgY2FzZSAuZG93bmxvYWRzOgogICAgICAgICAgICAgICAgICAgIERvd25sb2Fkc1NjcmVlbigpCiAgICAgICAgICAgICAgICBjYXNlIC5saWJyYXJ5OgogICAgICAgICAgICAgICAgICAgIExpYnJhcnlTY3JlZW4oKQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIC5mcmFtZShtYXhXaWR0aDogLmluZmluaXR5LCBtYXhIZWlnaHQ6IC5pbmZpbml0eSkKICAgICAgICB9CiAgICAgICAgLmJhY2tncm91bmQoVGhlbWUuYmFja2dyb3VuZC5pZ25vcmVzU2FmZUFyZWEoKSkKICAgICAgICAub3ZlcmxheShhbGlnbm1lbnQ6IC5ib3R0b20pIHsKICAgICAgICAgICAgaWYgbGV0IHRvYXN0ID0gbW9kZWwudG9hc3QgewogICAgICAgICAgICAgICAgVG9hc3RWaWV3KHRleHQ6IHRvYXN0KQogICAgICAgICAgICAgICAgICAgIC50cmFuc2l0aW9uKC5vcGFjaXR5LmNvbWJpbmVkKHdpdGg6IC5tb3ZlKGVkZ2U6IC5ib3R0b20pKSkKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICAuYW5pbWF0aW9uKC5lYXNlSW5PdXQoZHVyYXRpb246IDAuMTgpLCB2YWx1ZTogbW9kZWwudG9hc3QpCiAgICAgICAgLmZ1bGxTY3JlZW5Db3ZlcihpdGVtOiAkbW9kZWwucGxheWVySXRlbSkgeyBpdGVtIGluCiAgICAgICAgICAgIFBsYXllclNjcmVlbihpdGVtOiBpdGVtKQogICAgICAgIH0KICAgICAgICAuc2hlZXQoaXRlbTogJG1vZGVsLnNoYXJlSXRlbSkgeyBpdGVtIGluCiAgICAgICAgICAgIFNoYXJlU2hlZXQoaXRlbXM6IFtpdGVtLnVybF0pCiAgICAgICAgfQogICAgICAgIC50YXNrIHsKICAgICAgICAgICAgYXdhaXQgbW9kZWwuYm9vdHN0cmFwKCkKICAgICAgICB9CiAgICAgICAgLnRhc2sgewogICAgICAgICAgICBhd2FpdCBtb2RlbC5wb2xsRG93bmxvYWRzKCkKICAgICAgICB9CiAgICAgICAgLnRhc2sgewogICAgICAgICAgICBhd2FpdCBtb2RlbC5wb2xsU3RhdHVzKCkKICAgICAgICB9CiAgICAgICAgLnRhc2sgewogICAgICAgICAgICBhd2FpdCBtb2RlbC5wb2xsTGlicmFyeSgpCiAgICAgICAgfQogICAgICAgIC5vbkNoYW5nZShvZjogc2NlbmVQaGFzZSkgeyBfLCBwaGFzZSBpbgogICAgICAgICAgICBpZiBwaGFzZSA9PSAuYWN0aXZlIHsKICAgICAgICAgICAgICAgIFRhc2sgeyBhd2FpdCBtb2RlbC5yZWZyZXNoQWxsKCkgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9CgpATWFpbkFjdG9yCnN0cnVjdCBTdGF0dXNIZWFkZXI6IFZpZXcgewogICAgQEVudmlyb25tZW50KEFwcE1vZGVsLnNlbGYpIHByaXZhdGUgdmFyIG1vZGVsCgogICAgdmFyIGJvZHk6IHNvbWUgVmlldyB7CiAgICAgICAgSFN0YWNrKHNwYWNpbmc6IDcpIHsKICAgICAgICAgICAgQ2lyY2xlKCkKICAgICAgICAgICAgICAgIC5maWxsKGRvdENvbG9yKQogICAgICAgICAgICAgICAgLmZyYW1lKHdpZHRoOiA4LCBoZWlnaHQ6IDgpCgogICAgICAgICAgICBUZXh0KG1vZGVsLnN0YXR1c1RpdGxlKQogICAgICAgICAgICAgICAgLmZvbnQoLnN5c3RlbShzaXplOiAxMikpCiAgICAgICAgICAgICAgICAuZm9yZWdyb3VuZFN0eWxlKFRoZW1lLnRleHQpCiAgICAgICAgICAgICAgICAubGluZUxpbWl0KDEpCiAgICAgICAgICAgICAgICAubWluaW11bVNjYWxlRmFjdG9yKDAuNzUpCgogICAgICAgICAgICBTcGFjZXIobWluTGVuZ3RoOiA0KQoKICAgICAgICAgICAgVGV4dCgi4oaTIFwoRm10LnNwZWVkKG1vZGVsLnRvdGFsU3BlZWQpKSIpCiAgICAgICAgICAgICAgICAuZm9udCguc3lzdGVtKHNpemU6IDEyLCB3ZWlnaHQ6IC5zZW1pYm9sZCkpCiAgICAgICAgICAgICAgICAuZm9yZWdyb3VuZFN0eWxlKFRoZW1lLmFjY2VudCkKICAgICAgICAgICAgICAgIC5maXhlZFNpemUoKQoKICAgICAgICAgICAgVGV4dCgi5rqQIFwobW9kZWwudG90YWxTb3VyY2VzKSIpCiAgICAgICAgICAgICAgICAuZm9udCguc3lzdGVtKHNpemU6IDEyKSkKICAgICAgICAgICAgICAgIC5mb3JlZ3JvdW5kU3R5bGUoVGhlbWUubXV0ZWQpCiAgICAgICAgICAgICAgICAuZml4ZWRTaXplKCkKCiAgICAgICAgICAgIGlmIG1vZGVsLnN0YXR1c0Vycm9yICE9IG5pbCB7CiAgICAgICAgICAgICAgICBCdXR0b24gewogICAgICAgICAgICAgICAgICAgIFRhc2sgeyBhd2FpdCBtb2RlbC5yZWZyZXNoU3RhdHVzKCkgfQogICAgICAgICAgICAgICAgfSBsYWJlbDogewogICAgICAgICAgICAgICAgICAgIEltYWdlKHN5c3RlbU5hbWU6ICJhcnJvdy5jbG9ja3dpc2UiKQogICAgICAgICAgICAgICAgICAgICAgICAuZm9udCguc3lzdGVtKHNpemU6IDEzLCB3ZWlnaHQ6IC5tZWRpdW0pKQogICAgICAgICAgICAgICAgICAgICAgICAuZm9yZWdyb3VuZFN0eWxlKFRoZW1lLndhcm4pCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAuYnV0dG9uU3R5bGUoLnBsYWluKQogICAgICAgICAgICAgICAgLmFjY2Vzc2liaWxpdHlMYWJlbCgi6YeN6K+V6L+e5o6lIikKICAgICAgICAgICAgfQoKICAgICAgICAgICAgQnV0dG9uIHsKICAgICAgICAgICAgICAgIG1vZGVsLmF1dG9SZWZyZXNoLnRvZ2dsZSgpCiAgICAgICAgICAgIH0gbGFiZWw6IHsKICAgICAgICAgICAgICAgIEltYWdlKHN5c3RlbU5hbWU6IG1vZGVsLmF1dG9SZWZyZXNoID8gImFycm93LnRyaWFuZ2xlLjIuY2lyY2xlcGF0aCIgOiAicGF1c2UuY2lyY2xlIikKICAgICAgICAgICAgICAgICAgICAuZm9udCguc3lzdGVtKHNpemU6IDE1KSkKICAgICAgICAgICAgICAgICAgICAuZm9yZWdyb3VuZFN0eWxlKG1vZGVsLmF1dG9SZWZyZXNoID8gVGhlbWUuYWNjZW50IDogVGhlbWUubXV0ZWQpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgLmJ1dHRvblN0eWxlKC5wbGFpbikKICAgICAgICAgICAgLmFjY2Vzc2liaWxpdHlMYWJlbChtb2RlbC5hdXRvUmVmcmVzaCA/ICLmmoLlgZzlrp7ml7bliLfmlrAiIDogIuW8gOWQr+WunuaXtuWIt+aWsCIpCiAgICAgICAgfQogICAgICAgIC5wYWRkaW5nKC5ob3Jpem9udGFsLCAxNCkKICAgICAgICAucGFkZGluZygudmVydGljYWwsIDgpCiAgICAgICAgLmJhY2tncm91bmQoVGhlbWUuY2FyZCkKICAgICAgICAub3ZlcmxheShhbGlnbm1lbnQ6IC5ib3R0b20pIHsKICAgICAgICAgICAgUmVjdGFuZ2xlKCkuZmlsbChUaGVtZS5saW5lKS5mcmFtZShoZWlnaHQ6IDEpCiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgdmFyIGRvdENvbG9yOiBDb2xvciB7CiAgICAgICAgaWYgbW9kZWwuc3RhdHVzPy5yZWFkeSA9PSB0cnVlIHsKICAgICAgICAgICAgcmV0dXJuIFRoZW1lLm9rCiAgICAgICAgfQogICAgICAgIGlmIG1vZGVsLnN0YXR1c0Vycm9yICE9IG5pbCB7CiAgICAgICAgICAgIHJldHVybiBUaGVtZS5kYW5nZXIKICAgICAgICB9CiAgICAgICAgcmV0dXJuIFRoZW1lLm11dGVkCiAgICB9Cn0KCkBNYWluQWN0b3IKc3RydWN0IFRhYkhlYWRlcjogVmlldyB7CiAgICBARW52aXJvbm1lbnQoQXBwTW9kZWwuc2VsZikgcHJpdmF0ZSB2YXIgbW9kZWwKCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBIU3RhY2soc3BhY2luZzogMCkgewogICAgICAgICAgICBGb3JFYWNoKEFwcFRhYi5hbGxDYXNlcykgeyB0YWIgaW4KICAgICAgICAgICAgICAgIEJ1dHRvbiB7CiAgICAgICAgICAgICAgICAgICAgbW9kZWwuc2VsZWN0ZWRUYWIgPSB0YWIKICAgICAgICAgICAgICAgIH0gbGFiZWw6IHsKICAgICAgICAgICAgICAgICAgICBIU3RhY2soc3BhY2luZzogNSkgewogICAgICAgICAgICAgICAgICAgICAgICBJbWFnZShzeXN0ZW1OYW1lOiB0YWIuaWNvbikKICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5mb250KC5zeXN0ZW0oc2l6ZTogMTMpKQogICAgICAgICAgICAgICAgICAgICAgICBUZXh0KHRhYi50aXRsZSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5mb250KC5zeXN0ZW0oc2l6ZTogMTQsIHdlaWdodDogbW9kZWwuc2VsZWN0ZWRUYWIgPT0gdGFiID8gLnNlbWlib2xkIDogLnJlZ3VsYXIpKQoKICAgICAgICAgICAgICAgICAgICAgICAgaWYgbGV0IGNvdW50ID0gYmFkZ2VDb3VudChmb3I6IHRhYiksIGNvdW50ID4gMCB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBUZXh0KCJcKGNvdW50KSIpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLmZvbnQoLnN5c3RlbShzaXplOiAxMCwgd2VpZ2h0OiAuYm9sZCkpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLmZvcmVncm91bmRTdHlsZShDb2xvci53aGl0ZSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAucGFkZGluZyguaG9yaXpvbnRhbCwgNSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAuZnJhbWUobWluV2lkdGg6IDE2LCBtaW5IZWlnaHQ6IDE2KQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5iYWNrZ3JvdW5kKFRoZW1lLmRhbmdlcikKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAuY2xpcFNoYXBlKENhcHN1bGUoKSkKICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAuZm9yZWdyb3VuZFN0eWxlKG1vZGVsLnNlbGVjdGVkVGFiID09IHRhYiA/IFRoZW1lLmFjY2VudCA6IFRoZW1lLm11dGVkKQogICAgICAgICAgICAgICAgICAgIC5mcmFtZShtYXhXaWR0aDogLmluZmluaXR5KQogICAgICAgICAgICAgICAgICAgIC5wYWRkaW5nKC52ZXJ0aWNhbCwgMTApCiAgICAgICAgICAgICAgICAgICAgLm92ZXJsYXkoYWxpZ25tZW50OiAuYm90dG9tKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIFJlY3RhbmdsZSgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAuZmlsbChtb2RlbC5zZWxlY3RlZFRhYiA9PSB0YWIgPyBUaGVtZS5hY2NlbnQgOiBDb2xvci5jbGVhcikKICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5mcmFtZShoZWlnaHQ6IDIpCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIC5jb250ZW50U2hhcGUoUmVjdGFuZ2xlKCkpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAuYnV0dG9uU3R5bGUoLnBsYWluKQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIC5iYWNrZ3JvdW5kKFRoZW1lLmJhY2tncm91bmQpCiAgICAgICAgLm92ZXJsYXkoYWxpZ25tZW50OiAuYm90dG9tKSB7CiAgICAgICAgICAgIFJlY3RhbmdsZSgpLmZpbGwoVGhlbWUubGluZSkuZnJhbWUoaGVpZ2h0OiAxKQogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGZ1bmMgYmFkZ2VDb3VudChmb3IgdGFiOiBBcHBUYWIpIC0+IEludD8gewogICAgICAgIHN3aXRjaCB0YWIgewogICAgICAgIGNhc2UgLnNlYXJjaDoKICAgICAgICAgICAgcmV0dXJuIG5pbAogICAgICAgIGNhc2UgLmRvd25sb2FkczoKICAgICAgICAgICAgcmV0dXJuIG1vZGVsLnRhc2tzLmNvdW50CiAgICAgICAgY2FzZSAubGlicmFyeToKICAgICAgICAgICAgcmV0dXJuIG1vZGVsLmxpYnJhcnlGaWxlcy5jb3VudAogICAgICAgIH0KICAgIH0KfQo=
+import SwiftUI
+
+@MainActor
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        @Bindable var model = model
+
+        VStack(spacing: 0) {
+            StatusHeader()
+            TabHeader()
+
+            Group {
+                switch model.selectedTab {
+                case .search:
+                    SearchScreen()
+                case .downloads:
+                    DownloadsScreen()
+                case .library:
+                    LibraryScreen()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(Theme.background.ignoresSafeArea())
+        .overlay(alignment: .bottom) {
+            if let toast = model.toast {
+                ToastView(text: toast)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
+        }
+        .animation(.easeInOut(duration: 0.18), value: model.toast)
+        .fullScreenCover(item: $model.playerItem) { item in
+            PlayerScreen(item: item)
+        }
+        .sheet(item: $model.shareItem) { item in
+            ShareSheet(items: [item.url])
+        }
+        .task {
+            await model.bootstrap()
+        }
+        .task {
+            await model.pollDownloads()
+        }
+        .task {
+            await model.pollStatus()
+        }
+        .task {
+            await model.pollLibrary()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await model.refreshAll() }
+            }
+        }
+    }
+}
+
+@MainActor
+struct StatusHeader: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: 7) {
+            Circle()
+                .fill(dotColor)
+                .frame(width: 8, height: 8)
+
+            Text(model.statusTitle)
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+
+            Spacer(minLength: 4)
+
+            Text("↓ \(Fmt.speed(model.totalSpeed))")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Theme.accent)
+                .fixedSize()
+
+            Text("源 \(model.totalSources)")
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.muted)
+                .fixedSize()
+
+            if model.statusError != nil {
+                Button {
+                    Task { await model.refreshStatus() }
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Theme.warn)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("重试连接")
+            }
+
+            Button {
+                model.autoRefresh.toggle()
+            } label: {
+                Image(systemName: model.autoRefresh ? "arrow.triangle.2.circlepath" : "pause.circle")
+                    .font(.system(size: 15))
+                    .foregroundStyle(model.autoRefresh ? Theme.accent : Theme.muted)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(model.autoRefresh ? "暂停实时刷新" : "开启实时刷新")
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(Theme.card)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Theme.line).frame(height: 1)
+        }
+    }
+
+    private var dotColor: Color {
+        if model.status?.ready == true {
+            return Theme.ok
+        }
+        if model.statusError != nil {
+            return Theme.danger
+        }
+        return Theme.muted
+    }
+}
+
+@MainActor
+struct TabHeader: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(AppTab.allCases) { tab in
+                Button {
+                    model.selectedTab = tab
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: tab.icon)
+                            .font(.system(size: 13))
+                        Text(tab.title)
+                            .font(.system(size: 14, weight: model.selectedTab == tab ? .semibold : .regular))
+
+                        if let count = badgeCount(for: tab), count > 0 {
+                            Text("\(count)")
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(Color.white)
+                                .padding(.horizontal, 5)
+                                .frame(minWidth: 16, minHeight: 16)
+                                .background(Theme.danger)
+                                .clipShape(Capsule())
+                        }
+                    }
+                    .foregroundStyle(model.selectedTab == tab ? Theme.accent : Theme.muted)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .overlay(alignment: .bottom) {
+                        Rectangle()
+                            .fill(model.selectedTab == tab ? Theme.accent : Color.clear)
+                            .frame(height: 2)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .background(Theme.background)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Theme.line).frame(height: 1)
+        }
+    }
+
+    private func badgeCount(for tab: AppTab) -> Int? {
+        switch tab {
+        case .search:
+            return nil
+        case .downloads:
+            return model.tasks.count
+        case .library:
+            return model.libraryFiles.count
+        }
+    }
+}
