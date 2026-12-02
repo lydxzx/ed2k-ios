@@ -23,7 +23,7 @@ enum APIError: LocalizedError {
     }
 }
 
-struct APIClient {
+final class APIClient {
     static let shared = APIClient()
 
     private let session: URLSession
