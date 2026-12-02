@@ -38,6 +38,9 @@ struct RootView: View {
         .sheet(item: $model.shareItem) { item in
             ShareSheet(items: [item.url])
         }
+        .sheet(item: $model.quickLookItem) { item in
+            QuickLookScreen(item: item)
+        }
         .task {
             await model.bootstrap()
         }

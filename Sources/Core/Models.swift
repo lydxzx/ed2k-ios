@@ -31,6 +31,13 @@ struct PlayerItem: Identifiable {
     let detail: String
 }
 
+/// QuickLook 预览条目（图片/PDF 等先下载到手机临时目录再预览）
+struct QuickLookItem: Identifiable {
+    let id = UUID()
+    let url: URL
+    let title: String
+}
+
 struct ShareItem: Identifiable {
     let id = UUID()
     let url: URL
@@ -218,7 +225,7 @@ struct ExtractResponse: Decodable {
 enum MediaType {
     static let videoExtensions: Set<String> = [
         "mp4", "m4v", "mov", "webm", "mkv", "avi", "ts",
-        "wmv", "flv", "rmvb", "rm", "mpg", "mpeg"
+        "wmv", "flv", "rmvb", "rm", "mpg", "mpeg", "3gp", "3g2", "3gpp"
     ]
 
     static let audioExtensions: Set<String> = ["mp3", "flac", "wav", "m4a", "ape", "ogg", "aac"]

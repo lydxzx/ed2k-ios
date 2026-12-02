@@ -39,6 +39,7 @@ final class AppModel {
     var toast: String?
     var playerItem: PlayerItem?
     var shareItem: ShareItem?
+    var quickLookItem: QuickLookItem?
     var extractedDir: String?
 
     private var toastTask: Task<Void, Never>?
@@ -313,17 +314,36 @@ final class AppModel {
     /// 把文件下载到手机临时目录，再交给系统分享面板（WPS、文件、Quick Look 等）
     func openOnPhone(_ file: LibraryFile) async {
         showToast("正在下载到手机…")
+        if let url = try? await downloadLibraryFile(file) {
+            shareItem = ShareItem(url: url)
+        } else {
+            showToast("下载失败，请稍后重试")
+        }
+    }
+
+    /// 下载文件库文件到手机临时目录（带子路径，文件名冲突时保留层级）
+    func downloadLibraryFile(_ file: LibraryFile) async throws -> URL {
+        let safe = file.name.replacingOccurrences(of: "/", with: "_")
+        let destination = FileManager.default.temporaryDirectory.appendingPathComponent(safe)
+        try? FileManager.default.removeItem(at: destination)
+        let (tmp, response) = try await api.downloadSession().download(
+            from: api.libraryStreamURL(name: file.name)
+        )
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw APIError.http(http.statusCode)
+        }
+        try FileManager.default.moveItem(at: tmp, to: destination)
+        return destination
+    }
+
+    /// 图片/PDF 等下载到手机后用 QuickLook 全屏预览
+    func previewOnPhone(_ file: LibraryFile) async {
+        showToast("正在加载…")
         do {
-            let (tmp, response) = try await api.downloadSession().download(from: api.libraryStreamURL(name: file.name))
-            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-                throw APIError.http(http.statusCode)
-            }
-            let destination = FileManager.default.temporaryDirectory.appendingPathComponent(file.name)
-            try? FileManager.default.removeItem(at: destination)
-            try FileManager.default.moveItem(at: tmp, to: destination)
-            shareItem = ShareItem(url: destination)
+            let url = try await downloadLibraryFile(file)
+            quickLookItem = QuickLookItem(url: url, title: file.name)
         } catch {
-            showToast("打开失败：\(error.localizedDescription)")
+            showToast("加载失败：\(error.localizedDescription)")
         }
     }
 
@@ -360,7 +380,14 @@ final class AppModel {
             let response = try await api.extractOnComputer(name: file.name)
             if response.ok {
                 extractedDir = response.dir
-                showToast("电脑已开始解压")
+                showToast("电脑已开始解压，完成后自动刷新")
+                // 解压是后台执行的，完成后新目录才会出现；分几轮延迟刷新
+                await refreshLibrary()
+                for delay in [5.0, 15.0, 30.0] {
+                    try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                    if extractedDir == nil { break }
+                    await refreshLibrary()
+                }
             } else {
                 showToast(short(response.error ?? "解压失败"))
             }

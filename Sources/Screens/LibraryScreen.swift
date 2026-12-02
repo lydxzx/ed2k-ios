@@ -123,7 +123,10 @@ struct LibraryScreen: View {
 
     private func fileCard(_ file: LibraryFile) -> some View {
         let visual = FileVisual.of(file.name)
-        let isArchive = MediaType.archiveExtensions.contains(MediaType.ext(file.name))
+        let ext = MediaType.ext(file.name)
+        let isArchive = MediaType.archiveExtensions.contains(ext)
+        let isImage = MediaType.imageExtensions.contains(ext)
+        let isDoc = ["pdf", "epub", "txt", "doc", "docx"].contains(ext)
         return HStack(alignment: .top, spacing: 10) {
             Image(systemName: visual.symbol)
                 .font(.system(size: 18, weight: .medium))
@@ -154,6 +157,11 @@ struct LibraryScreen: View {
                             Task { await model.extract(file) }
                         }
                         .buttonStyle(FilledButtonStyle(color: Theme.play, compact: true))
+                    } else if isImage || isDoc {
+                        Button(isImage ? "查看" : "预览") {
+                            Task { await model.previewOnPhone(file) }
+                        }
+                        .buttonStyle(FilledButtonStyle(color: Theme.accent, compact: true))
                     } else {
                         Button("打开") {
                             Task { await model.openOnPhone(file) }
@@ -162,6 +170,15 @@ struct LibraryScreen: View {
                     }
 
                     Menu {
+                        if isImage || isDoc {
+                            Button("下载后分享") {
+                                Task { await model.openOnPhone(file) }
+                            }
+                        } else {
+                            Button("下载到手机") {
+                                Task { await model.openOnPhone(file) }
+                            }
+                        }
                         Button("在电脑打开") {
                             Task { await model.openOnComputer(file) }
                         }
