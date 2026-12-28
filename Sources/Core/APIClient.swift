@@ -66,7 +66,7 @@ final class APIClient {
 
     private func reachable(_ base: URL) async -> Bool {
         var request = URLRequest(url: base.appendingPathComponent("api/health"))
-        request.timeoutInterval = 4
+        request.timeoutInterval = 6
         request.setValue(SecretConfig.accessToken, forHTTPHeaderField: "X-ED2K-Token")
         do {
             let (_, response) = try await session.data(for: request)
@@ -74,17 +74,6 @@ final class APIClient {
         } catch {
             return false
         }
-    }
-
-    /// 网络失败时切换到下一个端点，返回是否发生切换。
-    private func switchEndpointIfNeeded() -> Bool {
-        let count = SecretConfig.endpoints.count
-        guard count > 1 else { return false }
-        lock.lock()
-        let next = (endpointIndex + 1) % count
-        endpointIndex = next
-        lock.unlock()
-        return true
     }
 
     // MARK: - 对外接口
@@ -206,9 +195,12 @@ final class APIClient {
             let code = (response as? HTTPURLResponse)?.statusCode ?? -1
             return (data, code)
         } catch {
-            // 网络层失败：切到另一个端点重试一次（局域网断网时自动走花生壳）
-            if allowRetry, switchEndpointIfNeeded() {
-                return try await perform(method, url: url, body: body, timeout: timeout, allowRetry: false)
+            // 网络层失败：重新探测可用端点（Wi-Fi 切 4G 时需从局域网切到外网），
+            // 再用新的 baseURL 重建请求 URL 重试一次。
+            if allowRetry {
+                await detectServer()
+                let retryURL = self.url(url.path)
+                return try await perform(method, url: retryURL, body: body, timeout: timeout, allowRetry: false)
             }
             throw APIError.network
         }

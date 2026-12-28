@@ -168,6 +168,19 @@ struct LibraryResponse: Decodable {
     let path: String?
     let warning: String?
 
+    enum CodingKeys: String, CodingKey {
+        case dirs, files, entries, path, warning
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        dirs = try c.decodeIfPresent([String].self, forKey: .dirs) ?? []
+        files = try c.decodeIfPresent([LibraryFile].self, forKey: .files) ?? []
+        entries = try c.decodeIfPresent([LibraryFile].self, forKey: .entries)
+        path = try c.decodeIfPresent(String.self, forKey: .path)
+        warning = try c.decodeIfPresent(String.self, forKey: .warning)
+    }
+
     /// 层级模式返回 entries，旧版平铺模式返回 files
     var items: [LibraryFile] { entries ?? files }
 }

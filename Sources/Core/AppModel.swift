@@ -95,6 +95,8 @@ final class AppModel {
     }
 
     func refreshAll() async {
+        // 网络可能已从 Wi-Fi 切到 4G（或反之），重新探测可用端点
+        await api.detectServer()
         await refreshStatus()
         await refreshDownloads()
         await refreshLibrary()
