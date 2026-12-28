@@ -18,6 +18,19 @@ final class AppModel {
     var libraryDirs: [String] = []
     var libraryWarning: String?
     var libraryError: String?
+    /// 当前浏览的文件库相对目录（空串=根目录）
+    var libraryPath = ""
+
+    var libraryPathParts: [(title: String, path: String)] {
+        var parts: [(title: String, path: String)] = [("文件库", "")]
+        guard !libraryPath.isEmpty else { return parts }
+        var acc = ""
+        for seg in libraryPath.split(separator: "/").map(String.init) {
+            acc = acc.isEmpty ? seg : "\(acc)/\(seg)"
+            parts.append((seg, acc))
+        }
+        return parts
+    }
 
     var searchQuery = ""
     var searchScope: SearchScope = .global
@@ -117,15 +130,38 @@ final class AppModel {
         isRefreshingLibrary = true
         defer { isRefreshingLibrary = false }
 
+        let path = libraryPath
         do {
-            let response = try await api.library()
-            libraryFiles = response.files
+            let response = try await api.library(dir: path)
+            guard path == libraryPath else { return }
+            libraryFiles = response.items
             libraryDirs = response.dirs
             libraryWarning = response.warning
             libraryError = nil
         } catch {
+            guard path == libraryPath else { return }
             libraryError = error.localizedDescription
         }
+    }
+
+    func enterLibraryDir(_ file: LibraryFile) {
+        guard file.isDir else { return }
+        libraryPath = file.name
+        libraryError = nil
+        Task { await refreshLibrary() }
+    }
+
+    func navigateLibrary(to path: String) {
+        libraryPath = path
+        libraryError = nil
+        Task { await refreshLibrary() }
+    }
+
+    func goLibraryParent() {
+        guard !libraryPath.isEmpty else { return }
+        let parts = libraryPath.split(separator: "/")
+        let parent = parts.count > 1 ? parts.dropLast().joined(separator: "/") : ""
+        navigateLibrary(to: parent)
     }
 
     func pollDownloads() async {

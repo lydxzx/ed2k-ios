@@ -164,7 +164,12 @@ struct DownloadTask: Decodable, Identifiable, Equatable {
 struct LibraryResponse: Decodable {
     let dirs: [String]
     let files: [LibraryFile]
+    let entries: [LibraryFile]?
+    let path: String?
     let warning: String?
+
+    /// 层级模式返回 entries，旧版平铺模式返回 files
+    var items: [LibraryFile] { entries ?? files }
 }
 
 struct LibraryFile: Decodable, Identifiable, Equatable {
@@ -175,8 +180,29 @@ struct LibraryFile: Decodable, Identifiable, Equatable {
     let video: Bool
     let native: Bool
     let ext: String
+    let isDir: Bool
+    let base: String?
+
+    enum CodingKeys: String, CodingKey {
+        case name, dir, size, mtime, video, native, ext, base
+        case isDir = "is_dir"
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decode(String.self, forKey: .name)
+        dir = try c.decodeIfPresent(String.self, forKey: .dir) ?? ""
+        size = try c.decodeIfPresent(Int64.self, forKey: .size) ?? 0
+        mtime = try c.decodeIfPresent(Int64.self, forKey: .mtime) ?? 0
+        video = try c.decodeIfPresent(Bool.self, forKey: .video) ?? false
+        native = try c.decodeIfPresent(Bool.self, forKey: .native) ?? false
+        ext = try c.decodeIfPresent(String.self, forKey: .ext) ?? ""
+        isDir = try c.decodeIfPresent(Bool.self, forKey: .isDir) ?? false
+        base = try c.decodeIfPresent(String.self, forKey: .base)
+    }
 
     var id: String { name }
+    var displayName: String { base ?? (name as NSString).lastPathComponent }
 }
 
 struct AddDownloadResponse: Decodable {

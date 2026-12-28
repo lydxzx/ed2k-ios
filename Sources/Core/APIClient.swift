@@ -132,8 +132,11 @@ final class APIClient {
         try await request("DELETE", url: url("api/downloads"), timeout: 25)
     }
 
-    func library() async throws -> LibraryResponse {
-        try await get(url("api/library"), timeout: 20)
+    func library(dir: String = "") async throws -> LibraryResponse {
+        var components = URLComponents(url: url("api/library"), resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "dir", value: dir)]
+        guard let libraryURL = components?.url else { throw APIError.invalidURL }
+        return try await get(libraryURL, timeout: 20)
     }
 
     func deleteLibrary(name: String) async throws -> SimpleResponse {
